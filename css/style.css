@@ -1,0 +1,195 @@
+:root {
+  /* Neumorphism Palette */
+  --bg-color: #e0e5ec;
+  --text-main: #4d4d4d;
+  --text-secondary: #9da6b5;
+  --accent-color: #6b8cce;
+  /* Soft Blue-ish */
+  --accent-hover: #5a7bb5;
+
+  /* Shadows */
+  --shadow-light: #ffffff;
+  --shadow-dark: #a3b1c6;
+
+  --neumo-out: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  --neumo-out-hover: 12px 12px 20px var(--shadow-dark), -12px -12px 20px var(--shadow-light);
+  --neumo-in: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light);
+
+  /* Spacing & Layout */
+  --sidebar-width: 250px;
+  --player-height: 90px;
+  --header-height: 70px;
+  --border-radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  /* Fallback until font loaded */
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  /* App-like feel */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neumo-card {
+  background: var(--bg-color);
+  box-shadow: var(--neumo-out);
+  border-radius: var(--border-radius);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.neumo-btn {
+  background: var(--bg-color);
+  box-shadow: var(--neumo-out);
+  border-radius: 50px;
+  /* Pill shape usually */
+  color: var(--text-main);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neumo-btn:active,
+.neumo-btn.active {
+  box-shadow: var(--neumo-in);
+  color: var(--accent-color);
+}
+
+.neumo-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--neumo-out-hover);
+}
+
+.neumo-btn:active:hover {
+  transform: none;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+}
+
+.neumo-input {
+  background: var(--bg-color);
+  box-shadow: var(--neumo-in);
+  border-radius: 50px;
+  border: none;
+  padding: 10px 20px;
+  color: var(--text-main);
+  outline: none;
+  font-family: inherit;
+}
+
+.neumo-input::placeholder {
+  color: var(--text-secondary);
+}
+
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd2da;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8c0ca;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: var(--bg-color);
+  color: var(--text-main);
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: var(--neumo-out);
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Search Suggestions */
+.search-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--bg-color);
+  border-radius: 10px;
+  box-shadow: var(--neumo-out);
+  margin-top: 10px;
+  list-style: none;
+  overflow: hidden;
+  z-index: 1000;
+  display: none;
+}
+
+.search-suggestions.show {
+  display: block;
+}
+
+.search-suggestions li {
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-suggestions li:hover {
+  background: rgba(32, 175, 22, 0.05);
+}
+
+/* Interactive Utility */
+.hover-lift {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--neumo-out-hover);
+}

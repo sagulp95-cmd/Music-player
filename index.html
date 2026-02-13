@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bypass Saavn CDN 403 -->
+    <meta name="referrer" content="no-referrer">
+    <title>Beat Box - Neumorphism Player</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container" style="display: flex; height: 100%; width: 100%;">
+
+        <!-- Sidebar -->
+        <aside id="sidebar" class="neumo-card"
+            style="width: var(--sidebar-width); height: 100%; border-radius: 0 20px 20px 0; z-index: 100; display: flex; flex-direction: column; padding: 20px;">
+            <div class="logo-area" style="margin-bottom: 40px; text-align: center;">
+                <img src="logo.png" alt="Beat Box Logo" style="width: 100px; height: auto; margin-bottom: 0px;">
+                <h2 style="color: var(--accent-color); letter-spacing: 1px; margin: 0;">BeatBox</h2>
+            </div>
+
+            <nav style="flex: 1; overflow-y: auto;">
+                <ul style="list-style: none; padding: 0;">
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn active"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px;">
+                            <i class="fas fa-home" style="margin-right: 15px;"></i> Home
+                        </button>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px;">
+                            <i class="fas fa-fire" style="margin-right: 15px;"></i> New Releases
+                        </button>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px;">
+                            <i class="fas fa-microphone" style="margin-right: 15px;"></i> Top Artists
+                        </button>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px;">
+                            <i class="fas fa-list" style="margin-right: 15px;"></i> Playlists
+                        </button>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn" id="liked-songs-btn"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px;">
+                            <i class="fas fa-heart" style="margin-right: 15px;"></i> Liked Songs
+                        </button>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px;">
+                            <i class="fas fa-cog" style="margin-right: 15px;"></i> Settings
+                        </button>
+                    </li>
+                    <li style="margin-bottom: 15px;">
+                        <button class="neumo-btn" onclick="loadContent('Premium')"
+                            style="width: 100%; justify-content: flex-start; padding: 12px 20px; border-radius: 12px; color: gold;">
+                            <i class="fas fa-crown" style="margin-right: 15px;"></i> Premium
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="auth-area">
+                <a href="login.html" class="neumo-btn"
+                    style="width: 100%; padding: 10px;text-decoration:none; margin-bottom: 10px;">Login</a>
+                <a href="signup.html" class="neumo-btn"
+                    style="width: 100%; padding: 10px; text-decoration: none; color: var(--accent-color);">Sign Up</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content"
+            style="flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; position: relative;">
+
+            <!-- Top Bar -->
+            <header
+                style="height: var(--header-height); padding: 0 30px; display: flex; align-items: center; justify-content: space-between;">
+                <div class="search-bar" style="position: relative; width: 400px;">
+                    <i class="fas fa-search"
+                        style="position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"></i>
+                    <input type="text" class="neumo-input" placeholder="Search for songs, artists..."
+                        style="width: 100%; padding-left: 40px;">
+                </div>
+
+                <div class="user-profile flex-center">
+                    <a href="login.html" class="neumo-btn top-login-btn"
+                        style="padding: 8px 20px; text-decoration: none; color: var(--accent-color); font-size: 0.9rem;">Login</a>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <div id="content-area" style="flex: 1; overflow-y: auto; padding: 20px 30px; padding-bottom: 100px;">
+                <!-- Content will be injected here via JS -->
+
+                <!-- Hero Section Placeholder -->
+                <div class="hero neumo-card"
+                    style="width: 100%; height: 250px; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 30px;">
+                    <h1>Featured Content</h1>
+                </div>
+
+                <!-- Section Placeholder -->
+                <h3 style="margin-bottom: 15px;">Top Artists</h3>
+                <div style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 20px;">
+                    <!-- Artist Card Mock -->
+                    <div class="neumo-card"
+                        style="min-width: 150px; height: 200px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div class="circle"
+                            style="width: 80px; height: 80px; border-radius: 50%; background: #ccc; margin-bottom: 15px;">
+                        </div>
+                        <span>Artist Name</span>
+                    </div>
+                    <div class="neumo-card"
+                        style="min-width: 150px; height: 200px; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                        <div class="circle"
+                            style="width: 80px; height: 80px; border-radius: 50%; background: #ccc; margin-bottom: 15px;">
+                        </div>
+                        <span>Artist Name</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Music Player Bar (Persistent) -->
+    <div class="player-bar neumo-card"
+        style="position: absolute; bottom: 0; left: 0; width: 100%; height: var(--player-height); z-index: 200; border-radius: 20px 20px 0 0; display: flex; align-items: center; padding: 0 30px; justify-content: space-between;">
+
+        <!-- Song Info -->
+        <div class="song-info flex-center" style="gap: 15px;">
+            <div class="album-art neumo-card" style="width: 60px; height: 60px; border-radius: 10px; background: #ddd;">
+            </div>
+            <div>
+                <h4 style="margin-bottom: 5px;">Song Title</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Artist Name</p>
+            </div>
+            <button class="neumo-btn icon-btn" id="like-btn" style="width: 30px; height: 30px; margin-left: 10px;">
+                <i class="far fa-heart"></i>
+            </button>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls"
+            style="display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; max-width: 600px;">
+            <div class="buttons flex-center" style="gap: 20px;">
+                <button class="neumo-btn icon-btn" style="width: 35px; height: 35px;"><i class="fas fa-random"
+                        style="font-size: 0.8rem;"></i></button>
+                <button class="neumo-btn icon-btn"><i class="fas fa-step-backward"></i></button>
+                <button class="neumo-btn icon-btn"
+                    style="width: 50px; height: 50px; color: var(--accent-color); font-size: 1.4rem;"><i
+                        class="fas fa-play"></i></button>
+                <button class="neumo-btn icon-btn"><i class="fas fa-step-forward"></i></button>
+                <button class="neumo-btn icon-btn" style="width: 35px; height: 35px;"><i class="fas fa-redo"
+                        style="font-size: 0.8rem;"></i></button>
+            </div>
+            <div class="progress-area flex-center"
+                style="width: 100%; gap: 10px; color: var(--text-secondary); font-size: 0.8rem;">
+                <span>0:00</span>
+                <input type="range" id="progress-slider" class="neumo-range" min="0" max="100" value="0"
+                    style="flex: 1;">
+                <span>3:45</span>
+            </div>
+        </div>
+
+        <!-- Volume -->
+        <!-- Volume -->
+        <div class="volume-controls flex-center" style="gap: 10px; width: 200px; justify-content: flex-end;">
+            <i class="fas fa-volume-up" id="volume-icon"
+                style="min-width: 20px; text-align: center; cursor: pointer;"></i>
+            <input type="range" id="volume-slider" class="neumo-range" min="0" max="1" step="0.01" value="1"
+                style="width: 100px;">
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

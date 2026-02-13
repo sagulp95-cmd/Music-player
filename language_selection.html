@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Languages - Beat Box</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-secondary: #b3b3b3;
+            --accent-color: #1DB954;
+            /* Spotify Green */
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 20px;
+            max-width: 600px;
+            width: 100%;
+            margin-bottom: 80px;
+            /* Space for fixed button */
+        }
+
+        @media (min-width: 768px) {
+            .grid-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .lang-card {
+            position: relative;
+            height: 100px;
+            /* Fixed height */
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s, border 0.2s;
+            display: flex;
+            align-items: flex-start;
+            padding: 10px;
+        }
+
+        .lang-card:hover {
+            transform: scale(1.02);
+        }
+
+        .lang-card.selected {
+            border: 3px solid white;
+        }
+
+        /* Specific Colors for Languages */
+        .hindi {
+            background-color: #eb4d4b;
+        }
+
+        .english {
+            background-color: #f0932b;
+        }
+
+        .punjabi {
+            background-color: #be2edd;
+        }
+
+        .tamil {
+            background-color: #f9ca24;
+            color: #1e1e1e;
+        }
+
+        .telugu {
+            background-color: #6ab04c;
+        }
+
+        .malayalam {
+            background-color: #22a6b3;
+        }
+
+        .marathi {
+            background-color: #e056fd;
+        }
+
+        .gujarati {
+            background-color: #ff7979;
+        }
+
+        .bengali {
+            background-color: #4834d4;
+        }
+
+        .kannada {
+            background-color: #ff3838;
+        }
+
+        .lang-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+
+
+
+        .done-btn-container {
+            position: fixed;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            /* Disable click when hidden */
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .done-btn-container.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .done-btn {
+            background-color: white;
+            color: black;
+            padding: 12px 40px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .done-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>What music do you like?</h1>
+        <p id="selection-count">0 selected</p>
+    </div>
+
+    <div class="grid-container">
+        <!-- Hindi -->
+        <div class="lang-card hindi" onclick="toggleSelection(this, 'Hindi')">
+            <span class="lang-title">Hindi</span>
+        </div>
+
+        <!-- English -->
+        <!-- English -->
+        <div class="lang-card english" onclick="toggleSelection(this, 'English')">
+            <span class="lang-title">English</span>
+        </div>
+
+        <!-- Punjabi -->
+        <!-- Punjabi -->
+        <div class="lang-card punjabi" onclick="toggleSelection(this, 'Punjabi')">
+            <span class="lang-title">Punjabi</span>
+        </div>
+
+        <!-- Tamil -->
+        <!-- Tamil -->
+        <div class="lang-card tamil" onclick="toggleSelection(this, 'Tamil')">
+            <span class="lang-title">Tamil</span>
+        </div>
+
+        <!-- Telugu -->
+        <!-- Telugu -->
+        <div class="lang-card telugu" onclick="toggleSelection(this, 'Telugu')">
+            <span class="lang-title">Telugu</span>
+        </div>
+
+        <!-- Malayalam -->
+        <!-- Malayalam -->
+        <div class="lang-card malayalam" onclick="toggleSelection(this, 'Malayalam')">
+            <span class="lang-title">Malayalam</span>
+        </div>
+
+        <!-- Marathi -->
+        <!-- Marathi -->
+        <div class="lang-card marathi" onclick="toggleSelection(this, 'Marathi')">
+            <span class="lang-title">Marathi</span>
+        </div>
+
+        <!-- Gujarati -->
+        <!-- Gujarati -->
+        <div class="lang-card gujarati" onclick="toggleSelection(this, 'Gujarati')">
+            <span class="lang-title">Gujarati</span>
+        </div>
+
+        <!-- Bengali -->
+        <!-- Bengali -->
+        <div class="lang-card bengali" onclick="toggleSelection(this, 'Bengali')">
+            <span class="lang-title">Bengali</span>
+        </div>
+
+        <!-- Kannada -->
+        <!-- Kannada -->
+        <div class="lang-card kannada" onclick="toggleSelection(this, 'Kannada')">
+            <span class="lang-title">Kannada</span>
+        </div>
+    </div>
+
+    <div class="done-btn-container" id="done-btn-container">
+        <button class="done-btn" onclick="finishSelection()">Done</button>
+    </div>
+
+    <script>
+        let selectedLanguages = new Set();
+        const countElem = document.getElementById('selection-count');
+        const doneBtnContainer = document.getElementById('done-btn-container');
+
+        function toggleSelection(element, language) {
+            if (selectedLanguages.has(language)) {
+                selectedLanguages.delete(language);
+                element.classList.remove('selected');
+            } else {
+                selectedLanguages.add(language);
+                element.classList.add('selected');
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            countElem.innerText = `${selectedLanguages.size} selected`;
+
+            if (selectedLanguages.size > 0) {
+                doneBtnContainer.classList.add('visible');
+            } else {
+                doneBtnContainer.classList.remove('visible');
+            }
+        }
+
+        function finishSelection() {
+            // Save to localStorage
+            const prefs = Array.from(selectedLanguages);
+            localStorage.setItem('beatbox_preferences', JSON.stringify(prefs));
+
+            // Redirect to Home
+            window.location.href = 'index.html';
+        }
+    </script>
+
+</body>
+
+</html>
